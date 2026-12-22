@@ -5,12 +5,13 @@
 #
 
 # Call proprietary blob setup
-$(call inherit-product, vendor/realme/nemo/nemo-vendor.mk)
+$(call inherit-product, vendor/realme/RM6785/RM6785-vendor.mk)
 
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Shipping API
+BOARD_SHIPPING_API_LEVEL := 29
 PRODUCT_SHIPPING_API_LEVEL := 29
 
 # Dynamic Partition
@@ -66,7 +67,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.nemo
+    android.hardware.biometrics.fingerprint-service.RM6785
 
 # FM Radio
 PRODUCT_PACKAGES += \
@@ -107,14 +108,14 @@ PRODUCT_PACKAGES += \
     init.mt6785.usb.rc \
     init.project.rc \
     init.sensor_1_0.rc \
-    init.nemo.rc \
+    init.RM6785.rc \
     ueventd.mtk.rc \
-    ueventd.nemo.rc
+    ueventd.RM6785.rc
 
 PRODUCT_PACKAGES += \
-    init_nemo_vendor
+    init_RM6785_vendor
 
-$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_nemo)
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_RM6785)
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
@@ -174,11 +175,11 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-custom
 
 PRODUCT_PACKAGES += \
-    CarrierConfigOverlayNemo \
+    CarrierConfigOverlayRM6785 \
     FrameworksOverlayRMX2151 \
     FrameworksOverlayRMX2161 \
     NcmTetheringOverlay \
-    SettingsOverlayNemo \
+    SettingsOverlayRM6785 \
     SettingsProviderOverlay6 \
     SettingsProviderOverlay6i \
     SettingsProviderOverlay6s \
@@ -315,7 +316,7 @@ PRODUCT_COPY_FILES += \
 # Touch
 PRODUCT_PACKAGES += \
     TouchGestures \
-    vendor.lineage.touch-service.nemo
+    vendor.lineage.touch-service.RM6785
 
 # Update
 AB_OTA_UPDATER := false
@@ -336,16 +337,16 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
 
 # Wi-Fi
-$(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
-
 PRODUCT_PACKAGES += \
-    TetheringConfigOverlayNemo \
-    WifiOverlayNemo \
-    libwifi-hal-wrapper \
+    TetheringConfigOverlayRM6785 \
+    WifiOverlayRM6785 \
     hostapd \
     wlan_assistant \
     wpa_supplicant \
     android.hardware.wifi-service
+
+PRODUCT_PACKAGES += \
+    wpa_supplicant.conf
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/txpowerctrl.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/txpowerctrl.cfg \

@@ -6,4 +6,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/custom_nemo.mk
+    $(LOCAL_DIR)/halcyon_RM6785.mk

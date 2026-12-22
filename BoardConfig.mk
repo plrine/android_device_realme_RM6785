@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/realme/nemo
+DEVICE_PATH := device/realme/RM6785
 
 # Platform
 BOARD_HAS_MTK_HARDWARE := true
@@ -43,10 +43,10 @@ TARGET_SCREEN_DENSITY := 420
 # Kernel
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
-TARGET_KERNEL_SOURCE := kernel/realme/nemo
+TARGET_KERNEL_SOURCE := kernel/realme/RM6785
 TARGET_KERNEL_CONFIG := \
     k85v1_64_k419_defconfig \
-    vendor/nemo.config
+    vendor/RM6785.config
 TARGET_KERNEL_NO_GCC := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
@@ -130,9 +130,12 @@ VENDOR_SECURITY_PATCH := 2022-05-05
 $(call soong_config_set_bool,mediatek_vibrator,supports_effects,true)
 
 # Wi-Fi
+BOARD_WLAN_DEVICE := MediaTek
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_mtk
 BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_mtk
 WIFI_DRIVER_FW_PATH_PARAM := "/dev/wmtWifi"
 WIFI_DRIVER_FW_PATH_STA := "STA"
 WIFI_DRIVER_FW_PATH_AP := "AP"

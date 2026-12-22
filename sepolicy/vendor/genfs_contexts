@@ -3,6 +3,9 @@ genfscon proc /fastchg_fw_update                                          u:obje
 genfscon proc /fp_id                                                      u:object_r:proc_fingerprint:s0
 genfscon proc /oplusSensorFeature/is_support_mtk_cali                     u:object_r:proc_sensor_feature:s0
 genfscon proc /oppo_nfc/chipset                                           u:object_r:proc_nfc_chipset:s0
+genfscon proc /oppoVersion/pcbVersion                                     u:object_r:proc_oppo_version:s0
+genfscon proc /oppoVersion/prjName                                        u:object_r:proc_oppo_version:s0
+genfscon proc /oppoVersion/prjVersion                                     u:object_r:proc_oppo_version:s0
 genfscon proc /touchpanel                                                 u:object_r:proc_tp:s0
 
 # Sysfs
